@@ -1,0 +1,56 @@
+# Data files (large — store locally at D:\Data\MLPD\)
+data/raw/
+data/processed/
+data/**/*.txt
+data/**/*.xlsx
+data/**/*.csv
+*.csv
+*.xlsx
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# Credentials and secrets
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.so
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Model artifacts (large binary files)
+models/*.pkl
+models/*.joblib
+models/*.bin
+
+# Reports (optional — comment out if you want to track figures)
+# reports/figures/
+
+# Claude Code internal
+.claude/
