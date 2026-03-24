@@ -21,13 +21,20 @@ The workflow is designed so that ML methods inform—but do not replace—econom
 
 | File | Description | Size |
 |---|---|---|
-| `mlpdy25q2_txt.txt` | Full panel database (bar-delimited), 1994–2025Q2 | ~211 MB |
-| `mlpd_y1994q1_y2008q4.csv.xlsx` | Snapshot data, 1994–2008 | ~19 MB |
-| `mlpd_y2009q1_y2025q2.csv.xlsx` | Snapshot data, 2009–2025Q2 | ~124 MB |
+| `MLPD_datamart\mlpdy25q2_txt.txt` | Full panel database (bar-delimited), 1994–2025Q2 | ~211 MB |
+| `MLPD_datamart\mlpd_y1994q1_y2008q4.csv.xlsx` | Snapshot data, 1994–2008 | ~19 MB |
+| `MLPD_datamart\mlpd_y2009q1_y2025q2.csv.xlsx` | Snapshot data, 2009–2025Q2 | ~124 MB |
+| `MLPD_data_dictionary.pdf` | Freddie Mac data dictionary | ~0.2 MB |
+| `MLPD_Loss_Summary.pdf` | Freddie Mac loss summary | ~0.8 MB |
+| `mlpd_terms_conditions.pdf` | Freddie Mac terms and conditions | ~0.07 MB |
 
 The panel file contains one observation per loan per quarter (~61,000+ unique loans). The snapshot files contain one observation per loan at its last reported quarter.
 
-**Data is not tracked in this repository.** Place raw files under `data/raw/` (gitignored). See [Data Setup](#data-setup).
+**Data is not tracked in this repository.** Store raw and processed data outside the repo under:
+- `C:\Users\Han Wang\projects\data\MLPD\raw`
+- `C:\Users\Han Wang\projects\data\MLPD\processed`
+
+See [Data Setup](#data-setup).
 
 ### Key Variables
 
@@ -135,10 +142,6 @@ MLPD/
 ├── .gitignore
 ├── requirements.txt
 │
-├── data/                        # Gitignored — not tracked
-│   ├── raw/                     # Source files from D:\Data\MLPD\MLPD_datamart\
-│   └── processed/               # Cleaned, featurized datasets
-│
 ├── notebooks/
 │   ├── 01_EDA.ipynb             # Exploratory data analysis
 │   ├── 02_feature_engineering.ipynb
@@ -172,13 +175,49 @@ MLPD/
 ## Data Setup
 
 1. Download the MLPD from [https://mf.freddiemac.com/investors/data](https://mf.freddiemac.com/investors/data).
-2. Place files under `data/raw/`:
+2. Place raw files and documentation under:
 
+```text
+C:\Users\Han Wang\projects\data\MLPD\raw\
+├── MLPD_datamart\
+│   ├── mlpdy25q2_txt.txt
+│   ├── mlpd_y1994q1_y2008q4.csv.xlsx
+│   └── mlpd_y2009q1_y2025q2.csv.xlsx
+├── MLPD_data_dictionary.pdf
+├── MLPD_Loss_Summary.pdf
+└── mlpd_terms_conditions.pdf
 ```
-data/raw/
-├── mlpdy25q2_txt.txt
-├── mlpd_y1994q1_y2008q4.csv.xlsx
-└── mlpd_y2009q1_y2025q2.csv.xlsx
+
+3. Store derived outputs under:
+
+```text
+C:\Users\Han Wang\projects\data\MLPD\processed\
+```
+
+4. Keep code in the repository folder only:
+
+```text
+C:\Users\Han Wang\projects\repos\MLPD
+```
+
+5. If scripts expect direct file paths, point them to the nested datamart folder:
+
+```text
+C:\Users\Han Wang\projects\data\MLPD\raw\MLPD_datamart
+```
+
+6. Convert the raw files into easier-to-load parquet outputs with:
+
+```bash
+python scripts/convert_raw_to_parquet.py
+```
+
+This writes:
+
+```text
+C:\Users\Han Wang\projects\data\MLPD\processed\panel\mlpdy25q2_part_###.parquet
+C:\Users\Han Wang\projects\data\MLPD\processed\panel\manifest.csv
+C:\Users\Han Wang\projects\data\MLPD\processed\snapshots\*.parquet
 ```
 
 ---
